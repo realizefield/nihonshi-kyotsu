@@ -1,6 +1,7 @@
 const fs=require('fs');
 const d=fs.readFileSync(__dirname+"/data.js","utf8"),a=fs.readFileSync(__dirname+"/app.html","utf8");
-fs.writeFileSync(__dirname+"/index.html",a.replace('/*__DATA__*/',()=>d));
+const im=fs.existsSync(__dirname+"/images.js")?fs.readFileSync(__dirname+"/images.js","utf8"):"";
+fs.writeFileSync(__dirname+"/index.html",a.replace('/*__DATA__*/',()=>im+"\n"+d));
 eval(d.replace(/^const /gm,'var ')+';global.T=TERMS;global.U=UNITS');
 const strip=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1");
 const miss=new Set();

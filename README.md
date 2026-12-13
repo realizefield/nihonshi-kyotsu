@@ -13,6 +13,7 @@
 | `data.js` | 単元・用語・問題のデータ。内容の追加・修正はここ |
 | `app.html` | 画面のしくみ（デザインと動き） |
 | `build.js` | `node build.js` で data.js と app.html から index.html を作る |
+| `images.js` | ページに入れたイラスト画像（先生提供） |
 | `illust-prompts.md` | 「時代の流れ」イラストのChatGPT用指示文 |
 
 ## データの書き方（data.js）
