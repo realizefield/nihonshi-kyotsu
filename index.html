@@ -3417,7 +3417,11 @@ function head(u){return `<h2><small style="font-size:.6em;color:var(--red)">単�
 /* ----- 流れで覚える ----- */
 function band(u){return u.flowSteps&&u.flowSteps.length?`<section class="illus"><div class="steps">${u.flowSteps.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div>${u.illust&&u.illust.prompt?`<details><summary>先生用：イラストのChatGPT指示文</summary><pre>${esc(u.illust.prompt)}</pre><div class="row"><button class="btn" data-act="copy">指示文をコピー</button></div></details>`:""}</section>`:""}
 function simBox(s,u,si){const S=s.sim&&typeof SIMS!=="undefined"&&SIMS[s.sim];return S?`<div class="sim" data-sim="${esc(s.sim)}"><h5>${esc(S.title)}</h5>${S.html}</div>`:""}
-function flow(u){
+/* アーティファクト用：単元ごとの音声パック（audio/NHxx.pack.json）があれば使う。なければ個別のmp3 */
+const PACK={},PACKP={};
+function loadPack(id){if(!PACKP[id])PACKP[id]=fetch("audio/"+id+".pack.json").then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{PACK[id]=j;return j});return PACKP[id]}
+function audioSrc(id,af){const p=PACK[id];return p&&p[af]?"data:audio/mpeg;base64,"+p[af]:"audio/"+af}
+function flow(u){if(typeof AUDIO!=="undefined")loadPack(u.id);
   const rd=store.get("read:"+u.id,[]);
   return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+
   `<p class="howto">🔊を押すと、四国めたんが読み上げます。👆の図はさわって1段ずつ進められます。赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。読み終えたら「✓ 読んだ」を押そう（進捗に記録されます）。</p>`+talkSw()+
@@ -3516,7 +3520,7 @@ function voSpeak(){
   keys.forEach((k,n)=>vo.timers.push(setTimeout(()=>voShowTerm(k),400+n*Math.min(1400,dur/(keys.length+1)))));
   const next=()=>{if(!vo||!vo.playing)return;vo.timers.push(setTimeout(()=>{if(!vo||!vo.playing)return;vo.i++;voSpeak()},350))};
   const af=`${vo.u.id}_${vo.si}_${vo.i}.mp3`;
-  if(typeof AUDIO!=="undefined"&&AUDIO.includes(af)){const au=new Audio("audio/"+af);au.playbackRate=vo.rate;au.onended=next;au.onerror=()=>vo.timers.push(setTimeout(next,dur));vo.au=au;au.play().catch(()=>vo.timers.push(setTimeout(next,dur)));return}
+  if(typeof AUDIO!=="undefined"&&AUDIO.includes(af)){const au=new Audio(audioSrc(vo.u.id,af));au.playbackRate=vo.rate;au.onended=next;au.onerror=()=>vo.timers.push(setTimeout(next,dur));vo.au=au;au.play().catch(()=>vo.timers.push(setTimeout(next,dur)));return}
   if(SYN){const ut=new SpeechSynthesisUtterance(txt);ut.lang="ja-JP";ut.rate=vo.rate;const v=SYN.getVoices().find(v=>/^ja/i.test(v.lang));if(v)ut.voice=v;
     ut.onend=next;ut.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")next()};vo.ut=ut;SYN.speak(ut)}
   else vo.timers.push(setTimeout(next,dur));
