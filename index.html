@@ -200,6 +200,8 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 
 /* 会話 */
 .talk{display:grid;gap:8px;margin:2px 0 12px}
+body.notalk .talk{display:none}
+.talksw{gap:6px;margin:0 0 14px;font-weight:700;font-size:15px}.talksw .btn{min-height:40px;padding:4px 16px}
 .say{display:flex;gap:8px;align-items:flex-start}
 .say .who2{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:var(--green)}
 .say.s .who2{background:light-dark(#3d6fd6,#6f97ff)}
@@ -1371,11 +1373,12 @@ function simBox(s,u,si){const S=s.sim&&typeof SIMS!=="undefined"&&SIMS[s.sim];re
 function flow(u){
   const rd=store.get("read:"+u.id,[]);
   return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+
-  `<p class="howto">🔊を押すと、四国めたんが読み上げます。👆の図はさわって1段ずつ進められます。赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。読み終えたら「✓ 読んだ」を押そう（進捗に記録されます）。</p>`+
+  `<p class="howto">🔊を押すと、四国めたんが読み上げます。👆の図はさわって1段ずつ進められます。赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。読み終えたら「✓ 読んだ」を押そう（進捗に記録されます）。</p>`+talkSw()+
   u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説</button>${secQs(u,s).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">ミニテスト</button>`:""}<button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
   (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3>${t.img?`<p class="howto" style="margin:0">画像をタップすると大きく見られます。</p><img class="sumimg" data-act="zoom" src="img/${esc(t.img)}.webp" alt="${esc(t.title)}のイラスト" loading="lazy">`:""}<div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
   `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" style="border-color:var(--gold);color:var(--gold)" data-act="mini">単元のミニテスト（5問）</button></div>`+nextBtn("tl","年表で流れを確認する")+uStatLine(u);
 }
+function talkSw(){const on=store.get("talk",true);return `<div class="row talksw">💬 めたんとソラの会話：<button class="btn ${on?"fill":"ghost"}" data-talk="1" aria-pressed="${on}">入れる</button><button class="btn ${on?"ghost":"fill"}" data-talk="0" aria-pressed="${!on}">省く</button></div>`}
 function talk(a){return a?`<div class="talk">${a.map(([w,t])=>`<div class="say ${w==="T"?"t":"s"}"><span class="who2">${w==="T"?"めたん":"ソラ"}</span><p>${fmt(t)}</p></div>`).join("")}</div>`:""}
 /* ----- ミニテスト（単元の問題から5問をいっぺんに） ----- */
 let mt=null;
@@ -1595,6 +1598,7 @@ function render(scroll){
   const sheetOK=st.m==="flow"||st.m==="tl";
   $("#sheetBtn").classList.toggle("hide",!sheetOK);if(!sheetOK)$("#openAll").classList.add("hide");else $("#openAll").classList.toggle("hide",!st.sheet);
   document.body.classList.toggle("sheet",st.sheet&&sheetOK);
+  document.body.classList.toggle("notalk",!store.get("talk",true));
   const hs=st.m==="prog"?"prog":u.id.toLowerCase()+"-"+st.m; if(location.hash.slice(1)!==hs)history.replaceState(null,"","#"+hs);
   store.set("last",{u:st.u,m:st.m});
   if(scroll)window.scrollTo({top:0});
@@ -1617,12 +1621,13 @@ function showTerm(k){
 function closePop(){$("#pop").classList.remove("on")}
 
 document.addEventListener("click",e=>{
-  const el=e.target.closest("[data-era],[data-u],[data-m],[data-ans],[data-act],[data-k],[data-qm],[data-mt],[data-abc],[data-map]");
+  const el=e.target.closest("[data-era],[data-u],[data-m],[data-ans],[data-act],[data-k],[data-qm],[data-mt],[data-abc],[data-map],[data-talk]");
   if(!el)return;
   const d=el.dataset, u=UNITS[st.u];
   if(d.era!=null){st.era=+d.era;render();return}
   if(d.u!=null){st.u=+d.u;st.era=null;st.map=0;if(st.m==="prog")st.m="flow";render(true);return}
   if(d.m){e.preventDefault();st.m=d.m;render(true);return}
+  if(d.talk!=null){const on=d.talk==="1";store.set("talk",on);document.body.classList.toggle("notalk",!on);const sw=document.querySelector(".talksw");if(sw)sw.outerHTML=talkSw();toast(on?"会話を表示します":"会話を省きます");return}
   if(d.map!=null){st.map=+d.map;render();return}
   if(d.abc){const [id,g]=d.abc.split(":");setABC(id,g);render();return}
   if(d.qm){startQuiz(u,null,d.qm);render();return}
