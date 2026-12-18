@@ -130,6 +130,15 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .q{white-space:pre-line}
 .fig2{margin:12px 0 4px;background:var(--bg);border-radius:12px;padding:10px}.fig2 figcaption{font-weight:900;font-size:15px}.kei{display:block;width:100%;min-width:520px;height:auto}.kei text{cursor:pointer}
 .sumimg{cursor:zoom-in;display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1px solid var(--line)}
+.metan{display:flex;gap:10px;align-items:flex-start;margin-top:10px}
+.mface{flex:none;width:56px;height:56px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #e86aa6;background:#fde8f2}
+.mface.ph{display:grid;place-items:center;font-size:12px;font-weight:900;color:#b03a78}
+.mbody{flex:1;background:light-dark(#fdf0f6,#3a2230);border-radius:4px 14px 14px 14px;padding:8px 12px}
+.mbody b{font-size:13px;color:#c2477f}.mbody p{margin:2px 0 6px;font-size:15.5px;line-height:1.7}
+.say{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;min-height:38px}
+.say.known.on{background:var(--greenbg);border-color:var(--green);color:var(--green)}
+.terms button.kn{border-color:var(--green);background:var(--greenbg)}
+.credit{text-align:center;color:var(--sub);font-size:12px;margin:30px 0 0}
 /* 赤シートボタン */
 .fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .fab button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:48px}
@@ -151,6 +160,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 <div class="wrap">
   <nav class="modes" id="modes" role="tablist"></nav>
   <main id="main"></main>
+  <p class="credit">解説キャラクター：四国めたん（VOICEVOX）。読み上げは端末の音声を使っています。</p>
 </div>
 <div class="fab" id="fab">
   <button class="sub hide" id="openAll">ぜんぶめくる</button>
@@ -415,33 +425,38 @@ const UNITS = [
         "同じころ九州では、新羅と結んだ{筑紫国造:つくしのくにのみやつこ}の[[磐井]]が反乱を起こしました（527年 [[磐井の乱]]）。この乱をしずめたのが、[[物部氏]]の[[物部麁鹿火]]です。",
         "一方、渡来人と協力して、朝廷のお金や倉の管理（財政）を担当した[[蘇我氏]]も力をのばしていきました。"],
      point:"大伴氏が失脚 → 残った「物部氏」と「蘇我氏」がライバルに！ この流れが次の段につながります。",
-     exam:"年代の順に注意：磐井の乱（527）→ 大伴金村の失脚（540）。蘇我氏は「三蔵（朝廷の倉）」の管理など財政を担当した、という説明も出ます。"},
+     exam:"年代の順に注意：磐井の乱（527）→ 大伴金村の失脚（540）。蘇我氏は「三蔵（朝廷の倉）」の管理など財政を担当した、という説明も出ます。",
+     metan:"ごきげんよう、四国めたんですわ。この時代は「豪族の勝ち残りレース」だと思ってちょうだい。大伴氏が加耶の失敗で脱落して、残ったのは物部氏と蘇我氏。この2つのライバル関係が、次の話の主役になるのよ。"},
     {h:"② 仏教をめぐる対立 ― 蘇我馬子の勝利",
      p:["538年、百済の[[聖明王]]が倭に仏像やお経を伝えました（[[仏教伝来]]）。仏教を受け入れるかどうかで、豪族の意見が分かれます。",
         "賛成（崇仏派）は[[蘇我稲目]]、反対（排仏派）は[[物部尾輿]]。この対立は子の代まで続き、6世紀の末に{大臣:おおおみ}の[[蘇我馬子]]が、大連の[[物部守屋]]をほろぼしました（587年）。",
         "さらに馬子は、対立した[[崇峻天皇]]を592年に暗殺させ、権力をにぎりました。"],
      point:"「蘇我＝仏教に賛成」「物部＝反対」。勝ったのは蘇我氏 → だから飛鳥文化は仏教文化になります。",
-     exam:"仏教伝来は538年説（『上宮聖徳法王帝説』『元興寺縁起』）と552年説（『日本書紀』）の2つ。崇仏派＝蘇我稲目、排仏派＝物部尾輿の組み合わせを逆にしたひっかけが定番。"},
+     exam:"仏教伝来は538年説（『上宮聖徳法王帝説』『元興寺縁起』）と552年説（『日本書紀』）の2つ。崇仏派＝蘇我稲目、排仏派＝物部尾輿の組み合わせを逆にしたひっかけが定番。",
+     metan:"仏教を受け入れるかどうかは、ただの宗教の話ではないの。新しい文化を取りこんで力をのばしたい蘇我氏と、昔からの神々を大事にする物部氏の、勢力争いでもあったのですわ。勝った蘇我氏は、崇峻天皇まで暗殺するほどの力を持ったのよ。"},
     {h:"③ 推古天皇と厩戸王の政治",
      p:["崇峻天皇のあと、初めての女帝[[推古天皇]]が即位しました。推古天皇のおいの[[厩戸王]]（[[聖徳太子]]）と蘇我馬子が協力して政治を進めます。",
         "603年には[[冠位十二階]]を定め、家がらではなく、才能や手がらに応じて豪族に冠（位）を与えました。",
         "604年には[[憲法十七条]]を定め、豪族たちに「国に仕える役人（官吏）としての心がまえ」を示しました。こうして、天皇（大王）を中心とした国のしくみづくりが始まりました。"],
      fig:{title:"蘇我氏と天皇家の系図（＝は結婚）", svg:`<svg viewBox="0 0 720 440" class="kei" role="img" aria-label="蘇我氏と天皇家の系図"><g stroke="var(--sub)" stroke-width="1.5"><line x1="380" y1="55" x2="380" y2="85"/><line x1="100" y1="85" x2="590" y2="85"/><line x1="100" y1="85" x2="100" y2="112"/><line x1="360" y1="85" x2="360" y2="112"/><line x1="590" y1="85" x2="590" y2="112"/><line x1="140" y1="123" x2="190" y2="123"/><line x1="140" y1="127" x2="190" y2="127"/><line x1="270" y1="123" x2="320" y2="123"/><line x1="270" y1="127" x2="320" y2="127"/><line x1="165" y1="125" x2="165" y2="185"/><line x1="80" y1="185" x2="185" y2="185"/><line x1="80" y1="185" x2="80" y2="212"/><line x1="185" y1="185" x2="185" y2="212"/><line x1="295" y1="125" x2="295" y2="185"/><line x1="295" y1="185" x2="455" y2="185"/><line x1="330" y1="185" x2="330" y2="212"/><line x1="455" y1="185" x2="455" y2="212"/><line x1="590" y1="148" x2="590" y2="185"/><line x1="560" y1="185" x2="660" y2="185"/><line x1="560" y1="185" x2="560" y2="212"/><line x1="660" y1="185" x2="660" y2="212"/><line x1="78" y1="248" x2="78" y2="280"/><line x1="82" y1="248" x2="82" y2="280"/><line x1="80" y1="278" x2="330" y2="278"/><line x1="80" y1="282" x2="330" y2="282"/><line x1="328" y1="248" x2="328" y2="280"/><line x1="332" y1="248" x2="332" y2="280"/><line x1="205" y1="280" x2="205" y2="322"/><line x1="240" y1="333" x2="560" y2="333"/><line x1="240" y1="337" x2="560" y2="337"/><line x1="558" y1="248" x2="558" y2="335"/><line x1="562" y1="248" x2="562" y2="335"/><line x1="400" y1="335" x2="400" y2="392"/><line x1="660" y1="248" x2="660" y2="312"/></g><rect x="338.0" y="24" width="84" height="32" rx="8" fill="var(--paper)" stroke="var(--green)" stroke-width="1.5"/><text x="380" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="var(--green)" data-k="蘇我稲目">蘇我稲目</text><rect x="66.5" y="114" width="67" height="32" rx="8" fill="var(--paper)" stroke="var(--green)" stroke-width="1.5"/><text x="100" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="var(--green)" data-k="堅塩媛">堅塩媛</text><rect x="188.0" y="114" width="84" height="32" rx="8" fill="var(--paper)" stroke="var(--red)" stroke-width="1.5"/><text x="230" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="var(--red)" data-k="欽明天皇">欽明天皇</text><rect x="326.5" y="114" width="67" height="32" rx="8" fill="var(--paper)" stroke="var(--green)" stroke-width="1.5"/><text x="360" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="var(--green)" data-k="小姉君">小姉君</text><rect x="548.0" y="114" width="84" height="32" rx="8" fill="var(--paper)" stroke="var(--green)" stroke-width="1.5"/><text x="590" y="136" text-anchor="middle" font-size="16" font-weight="700" fill="var(--green)" data-k="蘇我馬子">蘇我馬子</text><rect x="38.0" y="214" width="84" height="32" rx="8" fill="var(--paper)" stroke="var(--red)" stroke-width="1.5"/><text x="80" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="var(--red)" data-k="用明天皇">用明天皇</text><rect x="143.0" y="214" width="84" height="32" rx="8" fill="var(--paper)" stroke="var(--red)" stroke-width="1.5"/><text x="185" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="var(--red)" data-k="推古天皇">推古天皇</text><rect x="262.5" y="214" width="135" height="32" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="330" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" data-k="穴穂部間人皇女">穴穂部間人皇女</text><rect x="413.0" y="214" width="84" height="32" rx="8" fill="var(--paper)" stroke="var(--red)" stroke-width="1.5"/><text x="455" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="var(--red)" data-k="崇峻天皇">崇峻天皇</text><rect x="509.5" y="214" width="101" height="32" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="560" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" data-k="刀自古郎女">刀自古郎女</text><rect x="618.0" y="214" width="84" height="32" rx="8" fill="var(--paper)" stroke="var(--green)" stroke-width="1.5"/><text x="660" y="236" text-anchor="middle" font-size="16" font-weight="700" fill="var(--green)" data-k="蘇我蝦夷">蘇我蝦夷</text><rect x="171.5" y="324" width="67" height="32" rx="8" fill="var(--paper)" stroke="var(--ink)" stroke-width="2.5"/><text x="205" y="346" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" data-k="厩戸王">厩戸王</text><rect x="349.5" y="394" width="101" height="32" rx="8" fill="var(--paper)" stroke="var(--line)" stroke-width="1.5"/><text x="400" y="416" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" data-k="山背大兄王">山背大兄王</text><rect x="618.0" y="314" width="84" height="32" rx="8" fill="var(--paper)" stroke="var(--green)" stroke-width="1.5"/><text x="660" y="336" text-anchor="middle" font-size="16" font-weight="700" fill="var(--green)" data-k="蘇我入鹿">蘇我入鹿</text></svg>`, note:"緑＝蘇我氏、赤＝天皇。稲目の娘2人が欽明天皇のきさきになり、その子が用明・崇峻・推古天皇。厩戸王は父（用明天皇）も母（穴穂部間人皇女）も稲目の孫で、妻は馬子の娘。推古天皇は馬子のめい、崇峻天皇は馬子のおいにあたる。"},
      point:"冠位十二階＝「人」を能力で選ぶ。憲法十七条＝「役人の心がまえ」。どちらも天皇中心の国づくりの第一歩。",
-     exam:"冠位十二階は「個人」に与え、世襲されない（氏姓制度との違い）。憲法十七条は「法律」ではなく役人の心がまえ。正誤問題でよくねらわれます。"},
+     exam:"冠位十二階は「個人」に与え、世襲されない（氏姓制度との違い）。憲法十七条は「法律」ではなく役人の心がまえ。正誤問題でよくねらわれます。",
+     metan:"冠位十二階は「家がら」ではなく「能力」で位を与える制度、憲法十七条は「役人の心がまえ」。どちらも、豪族をまとめて天皇中心の国にするための第一歩ですわ。蘇我氏を追い出すための制度ではないこと、覚えておいてね。"},
     {h:"④ 中国との外交 ― 遣隋使から遣唐使へ",
      p:["589年に中国を統一した[[隋]]と、600年から外交が再開されました（[[遣隋使]]）。607年には[[小野妹子]]が隋にわたり、皇帝の[[煬帝]]に[[国書]]を出しました。",
         "この国書は、中国の皇帝に家来としてしたがわない（対等な）書き方だったので、煬帝は「無礼だ」と怒りました。それでも翌年、隋の使い[[裴世清]]が来日し、その帰りには留学生の[[高向玄理]]や学問僧の[[旻]]らが隋にわたりました。",
         "618年に隋がほろんで[[唐]]ができると、630年に[[犬上御田鍬]]が最初の[[遣唐使]]として送られました。"],
      point:"このとき留学した高向玄理・旻は、帰国後に次の単元の「大化改新」で活やくします！",
-     exam:"607年の国書＝中国に臣従しない対等の形式 → 煬帝が不快に。608年の留学生は高向玄理・旻・((南淵請安))。遣隋使は『隋書』倭国伝に記録があります。"},
+     exam:"607年の国書＝中国に臣従しない対等の形式 → 煬帝が不快に。608年の留学生は高向玄理・旻・((南淵請安))。遣隋使は『隋書』倭国伝に記録があります。",
+     metan:"小野妹子の国書は、中国の皇帝に「対等ですわよ」と言ってしまったのね。煬帝は怒ったけれど、高句麗と戦っていた隋は倭と仲よくしておきたかったの。このとき留学した高向玄理と旻が、のちに大化改新で活やくするのよ。"},
     {h:"⑤ 飛鳥文化 ― 日本で最初の仏教文化",
      p:["7世紀前半、百済や高句麗を通じて、中国の南北朝の影響を受けた[[飛鳥文化]]が栄えました。",
         "仏教を信じる豪族は[[氏寺]]を建てました。氏寺は、それまでの古墳にかわる「権力のシンボル」になりました。代表は、蘇我馬子が建てた[[飛鳥寺]]（法興寺）、厩戸王が建てたとされる[[法隆寺]]（斑鳩寺）や[[四天王寺]]です。渡来人の秦河勝は[[広隆寺]]を建てました。",
         "知識は渡来僧が伝えました。百済の[[観勒]]は暦（こよみ）を、高句麗の[[曇徴]]は紙・墨・絵の具のつくり方を伝えました。",
         "仏像では、[[鞍作鳥]]（止利仏師）がつくった[[法隆寺金堂釈迦三尊像]]（北魏様式）や、[[中宮寺]]と[[広隆寺]]にある[[半跏思惟像]]が有名です。工芸品では、法隆寺の[[玉虫厨子]]、中宮寺の[[天寿国繍帳]]があります。"],
      point:"古墳の時代 → 寺の時代へ。「誰が建てたか」をセットで覚えよう：飛鳥寺＝蘇我馬子、法隆寺・四天王寺＝厩戸王、広隆寺＝秦河勝。",
-     exam:"渡来僧の取り違えに注意：観勒＝百済＝暦、曇徴＝高句麗＝紙・墨・絵の具。仏像は北魏様式（鞍作鳥・きびしい表情）と南梁様式（百済観音・半跏思惟像・やわらかい表情）を区別。法隆寺夢殿の((救世観音像=法隆寺夢殿救世観音像))も飛鳥文化。"}
+     exam:"渡来僧の取り違えに注意：観勒＝百済＝暦、曇徴＝高句麗＝紙・墨・絵の具。仏像は北魏様式（鞍作鳥・きびしい表情）と南梁様式（百済観音・半跏思惟像・やわらかい表情）を区別。法隆寺夢殿の((救世観音像=法隆寺夢殿救世観音像))も飛鳥文化。",
+     metan:"飛鳥文化は「寺」と「仏像」で覚えるのがコツですわ。寺は建てた人とセット、仏像は北魏様式（きりっと・金銅像）と南梁様式（やわらか・木像）で分けるの。まとめのイラストも見て、目で覚えてしまいましょう。"}
   ],
   tables:[
     {title:"復習：ヤマト政権の支配のしくみ（氏姓制度）", head:["しくみ","内容"], rows:[
@@ -547,42 +562,49 @@ const UNITS = [
      p:["推古天皇が亡くなると、[[蘇我蝦夷]]・[[蘇我入鹿]]の父子が権力をふるいました。643年、入鹿は厩戸王の子の[[山背大兄王]]を自殺に追いこみます。",
         "645年、皇族の[[中大兄皇子]]は[[中臣鎌足]]らと協力して、宮中で入鹿を暗殺し、蝦夷も自害しました。これを[[乙巳の変]]といいます。"],
      point:"蘇我氏が強くなりすぎた → 皇族が「天皇中心の国」に戻すために立ち上がった、という流れ。",
-     exam:"643年 山背大兄王の自殺 → 645年 乙巳の変、の順。中大兄皇子と中臣鎌足の組み合わせは必ず覚える。"},
+     exam:"643年 山背大兄王の自殺 → 645年 乙巳の変、の順。中大兄皇子と中臣鎌足の組み合わせは必ず覚える。",
+     metan:"蘇我氏が強くなりすぎて、天皇の後つぎまで左右するようになったの。そこで中大兄皇子と中臣鎌足が立ち上がったのが乙巳の変ですわ。事件の名前は「乙巳の変」、そのあとの改革が「大化改新」。区別してね。"},
     {h:"② 大化改新 ― 新しい政治のスタート",
      p:["乙巳の変のあと、[[孝徳天皇]]が即位し、中大兄皇子が皇太子になりました。[[阿倍内麻呂]]が左大臣、[[蘇我倉山田石川麻呂]]が右大臣、中臣鎌足が[[内臣]]となり、留学経験のある[[高向玄理]]と[[旻]]が[[国博士]]として新政権を支えました。",
         "都は飛鳥から[[難波宮]]に移り、翌646年には[[改新の詔]]が出されて、土地と人民を国のものにする[[公地公民]]をめざす方針が示されました。この改革を[[大化改新]]といいます。"],
      point:"前の単元で隋に留学した高向玄理・旻が、ここで国博士として登場！ 中国で学んだことを国づくりに生かしました。",
-     exam:"改新の詔は『日本書紀』にのる文で、のちの律令の文章で書きかえられた（潤色）可能性があると考えられています。新政権の人事（左大臣・右大臣・内臣・国博士）の組み合わせが問われます。公地公民は、豪族の私有地（((田荘))）と私有民（((部曲))）をやめさせ、((氏姓制度))のしくみを変えようとするものでした。"},
+     exam:"改新の詔は『日本書紀』にのる文で、のちの律令の文章で書きかえられた（潤色）可能性があると考えられています。新政権の人事（左大臣・右大臣・内臣・国博士）の組み合わせが問われます。公地公民は、豪族の私有地（((田荘))）と私有民（((部曲))）をやめさせ、((氏姓制度))のしくみを変えようとするものでした。",
+     metan:"改新の詔のいちばん大事なところは「公地公民」。豪族が持っていた土地と人を、ぜんぶ国のものにしようという大改革ですわ。すぐに実現したわけではなく、ここから約50年かけて大宝律令で形になっていくのよ。"},
     {h:"③ 白村江の戦い ― 外国に負けて守りを固める",
      p:["朝鮮半島では、[[唐]]と[[新羅]]が手を結び、660年に[[百済]]をほろぼしました。倭は百済を立て直すために大軍を送りましたが、663年の[[白村江の戦い]]で唐・新羅の連合軍に大敗しました。",
         "その後、唐・新羅は668年に高句麗もほろぼし、676年には新羅が朝鮮半島を統一します。",
         "国内では「攻めてくるかもしれない」と国の守りが急がれ、[[大宰府]]を守るための[[水城]]や、[[大野城]]などの[[朝鮮式山城]]が西日本につくられました。"],
      point:"敗戦 → 「強い国にしなければ」とあせる → 国内の改革（戸籍づくりなど）が急ピッチで進みます。",
-     exam:"白村江（663）の後の防衛策：水城・大野城などの朝鮮式山城、九州の((防人))、のろし台の((烽))。唐・新羅の動き（660百済→668高句麗→676新羅統一）と合わせて年代整序に出ます。"},
+     exam:"白村江（663）の後の防衛策：水城・大野城などの朝鮮式山城、九州の((防人))、のろし台の((烽))。唐・新羅の動き（660百済→668高句麗→676新羅統一）と合わせて年代整序に出ます。",
+     metan:"白村江の大敗は、倭にとって大ショックでしたの。「唐と新羅が攻めてくるかもしれない」と、水城や山城をつくり、防人を置いて守りを固めたのよ。そして、強い国をつくるための改革を急ぐことになったのですわ。"},
     {h:"④ 天智天皇 ― 近江大津宮と初めての戸籍",
      p:["中大兄皇子は、母の[[斉明天皇]]（((皇極天皇))が[[重祚]]した天皇）が亡くなったあとも、7年間は即位しないまま政治をとりました（[[称制]]）。",
         "667年に都を[[近江大津宮]]に移し、翌年即位して[[天智天皇]]となりました。そして670年には、初めての全国的な戸籍である[[庚午年籍]]をつくりました。"],
      point:"戸籍＝国が「だれがどこに住んでいるか」を知る道具。税や兵士を集めるための土台です。",
-     exam:"戸籍の区別が頻出：庚午年籍（670・天智天皇・初の全国的戸籍）と庚寅年籍（690・持統天皇）。「午」と「寅」で覚え分けよう。"},
+     exam:"戸籍の区別が頻出：庚午年籍（670・天智天皇・初の全国的戸籍）と庚寅年籍（690・持統天皇）。「午」と「寅」で覚え分けよう。",
+     metan:"戸籍があれば、だれがどこに住んでいるかがわかって、税や兵士を集められるの。庚午年籍（670年・天智）と庚寅年籍（690年・持統）は、名前も年も似ているから、試験でよくねらわれますわよ。"},
     {h:"⑤ 壬申の乱 ― 天武天皇の登場",
      p:["天智天皇が亡くなったあとの672年、天皇の子の[[大友皇子]]と、天皇の弟の[[大海人皇子]]が後つぎをめぐって争いました。これが[[壬申の乱]]です。",
         "大海人皇子は東国（東日本）の豪族の兵を集めて近江の朝廷をたおし、翌年[[飛鳥浄御原宮]]で即位しました（[[天武天皇]]）。",
         "戦いに勝った天武天皇は強い力を持ち、役人のしくみを整えました。684年には[[八色の姓]]を定めて、豪族の身分を天皇中心に並べ直しました。また、お金の[[富本銭]]をつくり、律令や国の歴史書づくりも始めましたが、完成する前に亡くなりました。"],
      point:"大きな内乱に勝った天皇＝豪族より圧倒的に強い → 天皇中心の国づくりが一気に進みました。",
-     exam:"壬申の乱で大海人皇子は東国（美濃など）の兵を動員して勝った。天武天皇の政策＝八色の姓（684）・富本銭・律令や国史の編さん開始。"},
+     exam:"壬申の乱で大海人皇子は東国（美濃など）の兵を動員して勝った。天武天皇の政策＝八色の姓（684）・富本銭・律令や国史の編さん開始。",
+     metan:"壬申の乱は、古代でいちばん大きな内乱ですわ。勝った大海人皇子、つまり天武天皇は、豪族たちよりずっと強い力を手に入れたの。だから八色の姓や富本銭など、天皇中心の国づくりを一気に進められたのね。"},
     {h:"⑥ 持統天皇から大宝律令へ",
      p:["天武天皇のあとをついだ皇后の[[持統天皇]]は、689年に[[飛鳥浄御原令]]を施行し、690年に[[庚寅年籍]]をつくって人々を把握しました。",
         "694年には、中国の[[都城制]]にならった、道路が碁盤の目のように通る[[藤原京]]に都を移しました。",
         "そして701年、文武天皇のときに[[大宝律令]]が完成し、律令国家のしくみができあがりました（くわしくは次の単元）。"],
      point:"天武天皇が始めた国づくりを、妻の持統天皇が受けつぎ、孫の文武天皇のときに大宝律令で完成。",
-     exam:"都の順番は年代整序の定番：飛鳥 → 難波宮 → 近江大津宮 → 飛鳥浄御原宮 → 藤原京（694）。飛鳥浄御原令（689）→ 大宝律令（701）の順も確認。"},
+     exam:"都の順番は年代整序の定番：飛鳥 → 難波宮 → 近江大津宮 → 飛鳥浄御原宮 → 藤原京（694）。飛鳥浄御原令（689）→ 大宝律令（701）の順も確認。",
+     metan:"天武天皇が始めた国づくりを、妻の持統天皇が受けつぎ、孫の文武天皇のときに大宝律令で完成。家族リレーで覚えるとわかりやすいですわ。藤原京は、碁盤の目の道路をもつ日本で最初の本格的な都よ。"},
     {h:"⑦ 白鳳文化 ― 若々しい国家の仏教文化",
      p:["7世紀後半の天武・持統天皇のころの文化を[[白鳳文化]]といいます。中国の初唐（唐のはじめ）の影響を受けた、若々しく明るい文化です。",
         "国が仏教を広めるようになり、[[薬師寺]]や[[大官大寺]]などの[[官寺]]（国が建てる寺）がつくられました。",
         "彫刻では、もとは[[山田寺]]の大仏の頭だった[[興福寺仏頭]]、[[薬師寺金堂薬師三尊像]]などがあります。絵画では、インドのアジャンター壁画の影響を受けた[[法隆寺金堂壁画]]や、高句麗の影響とされる[[高松塚古墳壁画]]が有名です。",
         "和歌では[[柿本人麻呂]]や[[額田王]]が活やくしました。"],
      point:"飛鳥文化＝豪族の「氏寺」、白鳳文化＝国の「官寺」。寺を建てる主役が、豪族から国（天皇）に変わりました！",
-     exam:"壁画の影響元に注意：法隆寺金堂壁画＝インド（アジャンター）、高松塚古墳壁画＝中国・朝鮮（高句麗）。飛鳥文化＝南北朝の影響、白鳳文化＝初唐の影響。"}
+     exam:"壁画の影響元に注意：法隆寺金堂壁画＝インド（アジャンター）、高松塚古墳壁画＝中国・朝鮮（高句麗）。飛鳥文化＝南北朝の影響、白鳳文化＝初唐の影響。",
+     metan:"飛鳥文化は豪族の「氏寺」、白鳳文化は国の「官寺」。寺を建てる主役が、豪族から国に変わったの。法隆寺金堂壁画はインド、高松塚古墳壁画は高句麗の影響。影響を受けた先の取り違えに注意してね。"}
   ],
   tables:[
     {title:"白鳳文化のまとめ", head:["分野","作品・人物"], rows:[
@@ -670,37 +692,43 @@ const UNITS = [
      p:["701年、[[文武天皇]]のときに、[[刑部親王]]や[[藤原不比等]]らによって[[大宝律令]]がつくられ、律令がそろいました。",
         "「[[律=律令]]」は刑罰（罪とばつ）のきまり、「[[令=律令]]」は役所のしくみ・役人・税などのきまりです。"],
      point:"律＝ばつ（刑法）、令＝しくみ（行政法）。「りつ・りょう」の順番で「罰・しくみ」と覚えよう。",
-     exam:"大宝律令（701）は刑部親王・藤原不比等。のちに藤原不比等がつくった((養老律令))（718年）と区別しよう。"},
+     exam:"大宝律令（701）は刑部親王・藤原不比等。のちに藤原不比等がつくった((養老律令))（718年）と区別しよう。",
+     metan:"律は「ばつ」、令は「しくみ」。大宝律令で、唐を手本にした国のルールブックがそろったのですわ。これで、天皇を中心に全国を役所と役人で治める「律令国家」のできあがりよ。"},
     {h:"② 中央のしくみ ― 二官八省",
      p:["中央には、神々のまつりをつかさどる[[神祇官]]と、政治をまとめる[[太政官]]の2つの官（二官）がありました。",
         "太政官の下には8つの省（八省）があり、仕事を分けあいました。たとえば、天皇の命令（詔書）をつくる[[中務省]]、役人の人事や大学を担当する[[式部省]]、仏教や外交の事務を担当する[[治部省]]、民衆の政治と税を担当する[[民部省]]などです。",
         "政治は、有力な貴族から選ばれた[[太政大臣]]（ふさわしい人がいなければ置かない）・左大臣・右大臣・大納言らの[[公卿]]が話し合って進めました。このほか、役人の不正を見はる[[弾正台]]、都を守る[[五衛府]]がありました。"],
      point:"「二官八省一台五衛府」。八省は「なか・しき・じ・みん（左）／ひょう・ぎょう・おおくら・くない（右）」と声に出して覚えよう。",
-     exam:"太政大臣は「非常置」。八省の仕事の入れかえ（中務＝詔書、式部＝文官人事・大学、治部＝外交・仏事、民部＝民政・徴税）が正誤問題で出ます。"},
+     exam:"太政大臣は「非常置」。八省の仕事の入れかえ（中務＝詔書、式部＝文官人事・大学、治部＝外交・仏事、民部＝民政・徴税）が正誤問題で出ます。",
+     metan:"二官八省は、会社の組織図みたいなものですわ。神祇官が太政官と並んでいるのが、日本ならではのポイント。八省は、仕事の中身と名前の組み合わせを、声に出して何度も確認しましょうね。"},
     {h:"③ 地方のしくみ ― 国・郡・里",
      p:["全国は、都の周りの[[畿内]]と、地方の[[七道]]に分けられ、その下に[[国・郡・里]]が置かれました。",
         "国には、中央の貴族が[[国司]]として送られ、[[国府]]（国衙）を拠点に国を治めました。その下で、もとの[[国造]]など地方の豪族から選ばれた[[郡司]]が、[[郡家]]（郡衙）を拠点に実際の仕事をしました。里には[[里長]]がいました。",
         "都には左右の[[京職]]、難波には[[摂津職]]、九州（西海道）には外交と防衛も担当する[[大宰府]]が置かれました。"],
      point:"国司＝都から来る「よその人」、郡司＝地元の豪族。この組み合わせで地方を治めました。",
-     exam:"国司＝中央の貴族・任期あり、郡司＝地方豪族（旧国造）・終身で世襲も多い。大宰府＝西海道の統治と外交・防衛。"},
+     exam:"国司＝中央の貴族・任期あり、郡司＝地方豪族（旧国造）・終身で世襲も多い。大宰府＝西海道の統治と外交・防衛。",
+     metan:"国司は都から来る「よその人」、郡司は地元の「顔なじみの豪族」。国司だけでは地方を治めきれないから、地元の力を借りたのですわ。国司は任期つき、郡司は終身。ここは正誤問題の定番よ。"},
     {h:"④ 役人の身分 ― 位階と特権",
      p:["役人には朝廷での順位を表す[[位階]]が与えられ、位階に応じた官職につく[[官位相当制]]がとられました。位階や官職に応じて給料（封戸・田地など）が与えられ、調・庸・雑徭などの負担は免除されました。",
         "さらに、五位以上の貴族の子や、三位以上の貴族の子と孫は、成人すると一定の位階がもらえる[[蔭位の制]]がありました。こうして貴族の家は代々有利になりました。",
         "刑罰には、笞・杖・徒・流・死の[[五刑]]がありました。貴族は刑を軽くしてもらえましたが、天皇・国家・親などに対する重い罪である[[八虐]]は、貴族でも許されませんでした。"],
      point:"役人（貴族）は「位がもらえる・税なし・刑が軽い」と特別あつかい。蔭位の制で貴族の子は最初から有利！",
-     exam:"蔭位の制の範囲に注意：五位以上の「子」、三位以上の「子と孫」。官位相当制＝位階に応じた官職。"},
+     exam:"蔭位の制の範囲に注意：五位以上の「子」、三位以上の「子と孫」。官位相当制＝位階に応じた官職。",
+     metan:"貴族は、位がもらえて、税はなく、罪も軽くなる、とても特別な身分でしたの。蔭位の制で、親の位が高ければ子も有利。五位以上は「子」、三位以上は「子と孫」まで。数字をしっかり覚えてね。"},
     {h:"⑤ 民衆のくらし ― 戸籍と班田収授",
      p:["身分は[[良民]]と[[賤民]]に分けられ、賤民は陵戸・官戸・公奴婢・家人・私奴婢の[[五色の賤]]に分けられていました。",
         "民衆は[[戸]]を単位に[[戸籍]]と[[計帳]]に登録され、[[50戸=戸]]で1つの[[里=里長]]がつくられました。",
         "6歳以上になると、[[班田収授法]]によって、6年ごとにつくられる戸籍にもとづき、一定の[[口分田]]が与えられました（死ぬと国に返す）。"],
      point:"戸籍（6年ごと）→ 口分田を配る。計帳（毎年）→ 税をかける。役割のちがいがよく出ます！",
-     exam:"戸籍＝6年ごと（班田の基準）、計帳＝毎年（調・庸の基準）。口分田は男子2段、女子はその3分の2。"},
+     exam:"戸籍＝6年ごと（班田の基準）、計帳＝毎年（調・庸の基準）。口分田は男子2段、女子はその3分の2。",
+     metan:"戸籍は6年ごとで口分田を配るため、計帳は毎年で税をかけるため。役割と作る間隔をセットで覚えるのですわ。口分田は男子2段、女子はその3分の2。数字の問題も出ますわよ。"},
     {h:"⑥ 民衆の負担 ― 租・調・庸・雑徭",
      p:["田にかかる[[租]]は、収穫の約3％の稲を国に納めるものでした。",
         "毎年の計帳にもとづいて、成年男子は地方の特産物を納める[[調]]と、都で働くかわりに布（2丈6尺）を納める[[庸]]を負担し、それを自分で都まで運びました（[[運脚]]）。",
         "このほか、国司の命令で年60日以内働く[[雑徭]]、春に稲を貸して秋に利息（5割）をつけて返させる[[出挙]]、兵士として軍団に入る[[兵役]]（都を守る[[衛士]]、九州を守る[[防人]]）がありました。"],
      point:"租＝稲（地方へ）、調・庸＝特産物・布（都へ・運脚つき）、雑徭＝労働。農民にとってとても重い負担でした。",
-     exam:"租は諸国（地方）に納める、調・庸は運脚で中央（都）に運ぶ、がよく問われます。衛士・防人は調・庸・雑徭が免除。"}
+     exam:"租は諸国（地方）に納める、調・庸は運脚で中央（都）に運ぶ、がよく問われます。衛士・防人は調・庸・雑徭が免除。",
+     metan:"租は稲を地方の国へ、調と庸は特産物や布を自分で都まで運ぶ（運脚）。そのうえ雑徭や兵役まで。農民の負担はとても重くて、のちに逃げ出す人も出てきますの。奈良時代の話につながっていくのよ。"}
   ],
   tables:[
     {title:"中央の役所（二官八省一台五衛府）", head:["役所","仕事"], rows:[
@@ -1010,6 +1038,9 @@ function fmt(s){
 const store={get(k,d){try{const v=localStorage.getItem("nihonshi:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("nihonshi:"+k,JSON.stringify(v));return true}catch(e){return false}}};
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
 
+let known=new Set(store.get("known",[]));
+function saveKnown(){store.set("known",[...known])}
+function say(text){try{const ss=window.speechSynthesis;if(!ss){toast("この端末では読み上げが使えません");return}ss.cancel();const u=new SpeechSynthesisUtterance(text.replace(/[〜]/g,"から"));u.lang="ja-JP";u.rate=1;u.pitch=1.15;const v=ss.getVoices().find(v=>/ja/i.test(v.lang));if(v)u.voice=v;ss.speak(u)}catch(e){toast("読み上げできませんでした")}}
 const MODES=[["flow","流れで覚える"],["tl","年表"],["map","地図"],["quiz","4択テスト"],["terms","用語"]];
 let st={u:0,m:"flow",map:0,sheet:false};
 const h=(location.hash||"").slice(1).match(/^u(\d+)(?:-(\w+))?$/);
@@ -1035,10 +1066,12 @@ function illus(u){
     <p class="howto">「画像を入れる」はこの端末だけに保存されます。生徒全員に見せるには、できた画像を送ってください。ページに組み込みます。</p>
    </details></section>`;
 }
+function metanFace(){return typeof IMG!=="undefined"&&IMG.metan?`<img class="mface" src="${IMG.metan}" alt="四国めたん">`:`<div class="mface ph" aria-hidden="true">めたん</div>`}
+function metanBubble(t,lead){return `<div class="metan">${metanFace()}<div class="mbody"><b>四国めたんの解説</b><p>${lead?esc(lead):""}${esc(t)}</p><button class="say" data-act="say" data-text="${esc((lead||"")+t)}">🔊 読み上げ</button></div></div>`}
 function flow(u){
   return head(u)+`<div class="catch">${esc(u.catch)}</div>`+illus(u)+
   `<p class="howto">赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。</p>`+
-  u.flow.map(s=>`<section class="card"><h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div><p class="howto">${esc(s.fig.note)}</p></figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}</section>`).join("")+
+  u.flow.map(s=>`<section class="card"><h3>${esc(s.h)}</h3>${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div><p class="howto">${esc(s.fig.note)}</p></figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${s.metan?metanBubble(s.metan):""}</section>`).join("")+
   (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3>${t.img&&typeof IMG!=="undefined"&&IMG[t.img]?`<p class="howto" style="margin:0">画像をタップすると大きく見られます。</p><img class="sumimg" data-act="zoom" src="${IMG[t.img]}" alt="${esc(t.title)}のイラスト" loading="lazy">`:""}<div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
   nextBtn("tl","年表で流れを確認する");
 }
@@ -1106,11 +1139,30 @@ function quiz(u){
 }
 
 /* ----- 用語 ----- */
-function terms(u){
+function unitKeys(u){
   const strs=[];(function w(o){if(typeof o==="string")strs.push(o);else if(o&&typeof o==="object")Object.values(o).forEach(w)})(u);
-  const keys=[...new Set((strs.join("\n").match(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g)||[]).map(m=>{const x=m.slice(2,-2).split("=");return x[1]||strip(x[0])}))].filter(k=>TERMS[k]);
+  return [...new Set((strs.join("\n").match(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g)||[]).map(m=>{const x=m.slice(2,-2).split("=");return x[1]||strip(x[0])}))].filter(k=>TERMS[k]);
+}
+let fc=null;
+function fcStart(u,only){let ks=unitKeys(u);if(only)ks=ks.filter(k=>!known.has(k));fc={u:u.id,list:shuffle(ks),i:0,show:false}}
+function mask(text,k){let t=text;[k,TERMS[k].r.replace(/（.*?）/g,"")].forEach(w=>{if(w&&w.length>0)t=t.split(w).join("〇〇")});return t}
+function terms(u){
+  const keys=unitKeys(u), n=keys.filter(k=>known.has(k)).length;
+  if(fc&&fc.u===u.id){
+    if(fc.i>=fc.list.length){const msg=fc.list.length?"カード練習おわり！よくがんばりましたわ。":"まだ覚えていない語句はありません。すばらしいですわ！";fc=null;return head(u)+`<section class="card" style="text-align:center"><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn fill" data-act="fc" data-only="1">まだの語句だけもう一度</button><button class="btn ghost" data-act="fcend">一覧にもどる</button></div></section>`}
+    const k=fc.list[fc.i],t=TERMS[k];
+    return head(u)+`<section class="card"><div class="qhead"><span>カード ${fc.i+1} / ${fc.list.length}</span><span>覚えた ${n} / ${keys.length}</span></div><div class="bar"><i style="width:${fc.i/fc.list.length*100}%"></i></div>
+     <p class="howto">この説明に当てはまる語句は？（〇〇の部分）</p><span class="chip ${esc(t.c)}">${esc(t.c)}</span><p style="font-size:18px">${esc(mask(t.d,k))}</p>
+     ${fc.show?`<div class="fb ok"><strong style="font-size:24px">${esc(k)}</strong>　<span class="rd">${esc(t.r)}</span><br><span class="gl" data-k="${esc(k)}" tabindex="0">くわしい説明を見る</span></div>
+       <div class="row" style="justify-content:center"><button class="btn fill" data-act="fcok">✓ 覚えた</button><button class="btn" data-act="fcng">まだ</button></div>`
+      :`<div class="row" style="justify-content:center"><button class="btn fill" data-act="fcshow">答えを見る</button></div>`}
+     <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn ghost" data-act="fcend">やめる</button></div></section>`;
+  }
   const cats=["人物","出来事","語句","場所","文化財"];
-  return head(u)+`<p class="howto">この単元に出てくる言葉の一覧です。タップすると説明が出ます。</p>`+cats.map(c=>{const ks=keys.filter(k=>TERMS[k].c===c);return ks.length?`<section class="card"><h3><span class="chip ${c}">${c}</span>（${ks.length}）</h3><div class="terms">${ks.map(k=>`<button data-k="${esc(k)}">${esc(k)}<small>${esc(TERMS[k].r)}</small></button>`).join("")}</div></section>`:""}).join("");
+  return head(u)+`<section class="card"><div class="qhead"><span>覚えた語句</span><span>${n} / ${keys.length}</span></div><div class="bar"><i style="width:${keys.length?n/keys.length*100:0}%"></i></div>
+   <p class="howto" style="margin:0 0 8px">説明を見て語句を当てるカード練習。語句のポップアップの「覚えた」でもチェックできます。</p>
+   <div class="row"><button class="btn fill" data-act="fc" data-only="1">まだの語句で練習</button><button class="btn" data-act="fc" data-only="0">ぜんぶで練習</button></div></section>`+
+   cats.map(c=>{const ks=keys.filter(k=>TERMS[k].c===c);return ks.length?`<section class="card"><h3><span class="chip ${c}">${c}</span>（${ks.length}）</h3><div class="terms">${ks.map(k=>`<button data-k="${esc(k)}" class="${known.has(k)?"kn":""}">${known.has(k)?"✓ ":""}${esc(k)}<small>${esc(TERMS[k].r)}</small></button>`).join("")}</div></section>`:""}).join("");
 }
 
 /* ----- 描画 ----- */
@@ -1134,9 +1186,10 @@ function showTerm(k){
   const t=TERMS[k]; if(!t){toast("この語句の説明は準備中です");return}
   const relB=(t.rel||[]).filter(r=>TERMS[r]).map(r=>`<button class="relb" data-k="${esc(r)}">${esc(r)}</button>`).join("");
   $("#popBox").innerHTML=`<div class="popin"><span class="chip ${esc(t.c)}">${esc(t.c)}</span><h4>${esc(k)}</h4><p class="rd">${esc(t.r)}${t.y?`　<span class="yy">${esc(t.y)}</span>`:""}</p><p>${esc(t.d)}</p>
+   <div class="row"><button class="say" data-act="say" data-text="${esc(k+"。"+t.r+"。"+t.d)}">🔊 読み上げ</button><button class="say known ${known.has(k)?"on":""}" data-act="known" data-kk="${esc(k)}">${known.has(k)?"✓ 覚えた":"□ 覚えた"}</button></div>
    ${t.ev?`<div class="dl"><b>${t.c==="人物"||t.c==="出来事"?"主なできごと":"くわしく"}</b><ul>${t.ev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
    ${t.more?`<div class="dl more"><b>もっと知りたい</b><p>${esc(t.more)}</p></div>`:""}
-   ${t.tip?`<div class="exam">${esc(t.tip)}</div>`:""}
+   ${t.tip?metanBubble(t.tip,"ここはテストに出やすいですわよ。"):""}
    ${relB?`<div class="dl"><b>関連する語句</b><div class="rels">${relB}</div></div>`:""}</div>
    <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn fill" data-act="close">とじる</button></div>`;
   $("#pop").classList.add("on"); $("#popBox").scrollTop=0; $("#popBox [data-act=close]").focus({preventScroll:true});
@@ -1156,7 +1209,14 @@ document.addEventListener("click",e=>{
     case "next":qz.i++;qz.ans=null;qz.ch=null;render();return;
     case "restart":startQuiz(u,null,qz.mode);render();return;
     case "retryWrong":startQuiz(u,qz.wrong,qz.mode);render();return;
-    case "close":closePop();return;
+    case "close":closePop();try{speechSynthesis.cancel()}catch(_){};return;
+    case "say":say(el.dataset.text||"");return;
+    case "known":{const k=el.dataset.kk;known.has(k)?known.delete(k):known.add(k);saveKnown();el.classList.toggle("on",known.has(k));el.textContent=known.has(k)?"✓ 覚えた":"□ 覚えた";if(st.m==="terms"&&!fc)render();return}
+    case "fc":fcStart(u,el.dataset.only==="1");render();return;
+    case "fcshow":fc.show=true;render();return;
+    case "fcok":known.add(fc.list[fc.i]);saveKnown();fc.i++;fc.show=false;render();return;
+    case "fcng":fc.i++;fc.show=false;render();return;
+    case "fcend":fc=null;render();return;
     case "zoom":$("#popBox").innerHTML=`<div style="overflow:auto;max-height:72vh;border-radius:10px"><img src="${el.src}" alt="" style="width:200%;max-width:none;display:block"></div><p class="howto">指で動かして見られます。</p><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="close">とじる</button></div>`;$("#pop").classList.add("on");return;
     case "copy":navigator.clipboard.writeText(u.illust.prompt).then(()=>toast("コピーしました")).catch(()=>{const r=document.createRange();r.selectNodeContents($("#pr"));const s=getSelection();s.removeAllRanges();s.addRange(r);toast("選択しました。長押しでコピーしてください")});return;
     case "rmimg":try{localStorage.removeItem("nihonshi:img:"+u.id)}catch(_){};render();return;
